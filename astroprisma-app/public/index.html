@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTROPRISMA // Interactive Terminal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-wordmark">
+          <span class="brand-title">ASTROPRISMA</span>
+          <span class="prism-stripes" aria-hidden="true">
+            <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+          </span>
+        </div>
+        <span class="brand-sub" id="hdr-system">SYSTEM: UNINITIALIZED</span>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="play" role="tab">PLAY // TERMINAL</button>
+        <button class="tab-btn" data-tab="sheet" role="tab">DOSSIER // SHEETS</button>
+        <button class="tab-btn" data-tab="logbook" role="tab">LOGBOOK // .TXT</button>
+      </nav>
+
+      <div class="hud-strip" id="hud-strip">
+        <div class="hud-pill model-pill" title="Local Ollama GM Model">
+          <span class="k">OLLAMA</span>
+          <select id="ollama-model-select" class="model-select" aria-label="Ollama Model"></select>
+        </div>
+        <div class="hud-pill"><span class="k">CYCLE</span><span class="v" id="hud-cycle">0</span></div>
+        <div class="hud-pill"><span class="k">HEX</span><span class="v" id="hud-hex">STAR</span></div>
+        <div class="hud-pill"><span class="k">HP</span><span class="v" id="hud-hp">20</span></div>
+        <div class="hud-pill"><span class="k">⚡</span><span class="v" id="hud-energy">20</span></div>
+        <div class="hud-pill"><span class="k">HULL</span><span class="v" id="hud-hull">20</span></div>
+        <div class="hud-pill"><span class="k">FUEL</span><span class="v" id="hud-fuel">20</span></div>
+        <div class="hud-pill accent"><span class="k">⚛</span><span class="v" id="hud-hyper">0</span></div>
+        <button class="btn-ghost" id="btn-new-campaign" title="Start a new campaign">NEW</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: PLAY TERMINAL -->
+    <main class="tab-panel active" id="tab-play">
+      <div class="play-grid">
+        <!-- LEFT SIDEBAR: STAR MAP + DICE TRAY + COMBAT -->
+        <aside class="play-left">
+          <!-- STAR SYSTEM HEX MAP -->
+          <section class="panel map-panel">
+            <div class="panel-head">
+              <span class="panel-tag">STAR SYSTEM MAP</span>
+              <span class="panel-meta" id="map-ring-label">CENTRAL STAR</span>
+            </div>
+            <div class="hex-map-wrap">
+              <svg id="hex-map-svg" viewBox="-265 -265 530 530" aria-label="Star System Map"></svg>
+            </div>
+            <div class="map-legend">
+              <span><i class="dot current"></i>Ship</span>
+              <span><i class="dot adj"></i>Reachable (-1 Fuel)</span>
+              <span><i class="dot explored"></i>Explored</span>
+            </div>
+            <div class="hex-inspector" id="hex-inspector">
+              Hover or click an adjacent hex to jump (-1 Fuel &amp; +1 Cycle).
+            </div>
+          </section>
+
+          <!-- LIVE POLYHEDRAL DICE TRAY -->
+          <section class="panel dice-panel">
+            <div class="panel-head">
+              <span class="panel-tag magenta">DICE TRAY // LIVE</span>
+              <span class="panel-meta" id="dice-status">READY</span>
+            </div>
+
+            <div class="dice-stage" id="dice-stage">
+              <div class="dice-empty">Rolls from Exploration, Combat, and the ORACLE™ appear here with live die faces.</div>
+            </div>
+
+            <div class="dice-controls">
+              <div class="dice-btn-row">
+                <button class="btn-chip oracle" data-quick-roll="oracle_yesno">ORACLE YES/NO (d6)</button>
+                <button class="btn-chip oracle" data-quick-roll="oracle_open">ORACLE WORD (2d6)</button>
+              </div>
+              <div class="dice-btn-row">
+                <select id="challenge-stat" class="mini-select" aria-label="Challenge Stat">
+                  <option value="vig">VIG</option>
+                  <option value="gra">GRA</option>
+                  <option value="min">MIN</option>
+                  <option value="tec">TEC</option>
+                </select>
+                <button class="btn-chip" id="btn-roll-challenge">CHALLENGE (2d10)</button>
+                <button class="btn-chip hyper" id="btn-use-oracle-turn" title="Attach the last tray roll to your turn">USE IN TURN</button>
+              </div>
+              <div class="dice-poly-bar">
+                <button class="poly-btn" data-die="4">d4</button>
+                <button class="poly-btn" data-die="6">d6</button>
+                <button class="poly-btn" data-die="8">d8</button>
+                <button class="poly-btn" data-die="10">d10</button>
+                <button class="poly-btn" data-die="12">d12</button>
+                <button class="poly-btn" data-die="20">d20</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ACTIVE COMBAT HUD (hidden when inactive) -->
+          <section class="panel combat-panel hidden" id="combat-panel">
+            <div class="panel-head">
+              <span class="panel-tag danger" id="combat-mode-tag">COMBAT ACTIVE</span>
+              <span class="panel-meta" id="combat-round">ROUND 1</span>
+            </div>
+            <div id="combat-body"></div>
+          </section>
+        </aside>
+
+        <!-- RIGHT MAIN: NARRATIVE FEED + CHOICES + COMPOSER -->
+        <section class="play-right">
+          <div class="feed-wrap" id="narrative-feed"></div>
+
+          <div class="choices-bar" id="choices-bar"></div>
+
+          <form class="composer" id="turn-form">
+            <div class="composer-top">
+              <span class="composer-label">SPACEFARER LOG // ACTION INPUT</span>
+              <div class="composer-flags">
+                <label class="hyper-toggle" id="hyper-toggle-wrap">
+                  <input type="checkbox" id="chk-hyperdrive" />
+                  <span>Spend 1 Hyperdrive ⚛ (<strong id="composer-hyper-count">0</strong>)</span>
+                </label>
+                <span class="save-badge" id="save-indicator">AUTO-SAVED</span>
+              </div>
+            </div>
+            <textarea
+              id="player-input"
+              rows="3"
+              placeholder="Write your journal entry, dialogue, or what your spacefarer does next... (Cmd/Ctrl + Enter to transmit)"
+            ></textarea>
+            <div class="composer-actions">
+              <span class="composer-hint" id="composer-hint">Ollama resolves rules, tables, dice, and sheet updates locally (zero cloud tokens).</span>
+              <button type="submit" class="btn-primary" id="btn-submit-turn">
+                TRANSMIT // RESOLVE TURN
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: PERSISTENT CHARACTER & STARSHIP SHEET -->
+    <main class="tab-panel" id="tab-sheet">
+      <div class="sheet-toolbar">
+        <div>
+          <strong>SYSTEM CONTROL v1.2 // PERSISTENT DOSSIER</strong>
+          <span class="sheet-sub">Changes auto-save immediately to disk so you can stop and resume mid-session anytime.</span>
+        </div>
+        <div class="sheet-toolbar-actions">
+          <span class="sheet-save-status" id="sheet-save-status">SYNCED</span>
+        </div>
+      </div>
+
+      <div class="sheet-book-spread" id="sheet-container">
+        <!-- Populated dynamically from state -->
+      </div>
+    </main>
+
+    <!-- TAB 3: NARRATIVE.TXT LOGBOOK -->
+    <main class="tab-panel" id="tab-logbook">
+      <div class="logbook-panel">
+        <div class="panel-head">
+          <span class="panel-tag">SAVES / NARRATIVE.TXT</span>
+          <div class="logbook-actions">
+            <button class="btn-chip" id="btn-refresh-log">REFRESH</button>
+            <a class="btn-chip" href="/api/narrative" download="narrative.txt">DOWNLOAD .TXT</a>
+          </div>
+        </div>
+        <pre class="logbook-pre" id="logbook-pre"></pre>
+      </div>
+    </main>
+  </div>
+
+  <!-- CHARACTER CREATION MODAL -->
+  <div class="modal-backdrop hidden" id="create-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="brand-wordmark">
+            <span class="brand-title small">NEW SPACEFARER</span>
+            <span class="prism-stripes" aria-hidden="true">
+              <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+            </span>
+          </div>
+          <p class="modal-sub">Initialize your character, role, and starship to begin exploring an uncharted star system.</p>
+        </div>
+        <button class="btn-ghost hidden" id="btn-close-modal">CANCEL</button>
+      </div>
+
+      <form id="create-form" class="create-form">
+        <div class="form-row-3">
+          <label>
+            <span>CHARACTER NAME</span>
+            <input type="text" id="cf-name" required placeholder="e.g. Kira Vance" value="Kira Vance" />
+          </label>
+          <label>
+            <span>PRONOUNS</span>
+            <input type="text" id="cf-pronouns" placeholder="e.g. she/her" />
+          </label>
+          <label>
+            <span>STAR SYSTEM NAME</span>
+            <input type="text" id="cf-system" required value="Astra-IX" />
+          </label>
+        </div>
+
+        <div class="form-row-3">
+          <label>
+            <span>STARSHIP NAME</span>
+            <input type="text" id="cf-ship-name" placeholder="e.g. Echo Prism" value="Echo Prism" />
+          </label>
+          <label>
+            <span>PLAY MODE</span>
+            <select id="cf-mode">
+              <option value="journaling">Journaling Mode (Recommended)</option>
+              <option value="quick">Quick Mode</option>
+            </select>
+          </label>
+          <label>
+            <span>OLLAMA GM MODEL</span>
+            <select id="cf-model"></select>
+          </label>
+        </div>
+
+        <div class="picker-section">
+          <div class="picker-title">1. CHOOSE ORIGIN <small>(determines starting stats &amp; gear + 2 Health Packs &amp; 50 Scraps)</small></div>
+          <div class="card-grid-3" id="cf-origins"></div>
+        </div>
+
+        <div class="picker-section">
+          <div class="picker-title">2. CHOOSE CREW ROLE &amp; STARTING ACTIVE SKILL</div>
+          <div class="card-grid-3" id="cf-roles"></div>
+          <div class="skill-picker" id="cf-skill-picker"></div>
+        </div>
+
+        <div class="picker-section">
+          <div class="picker-title">3. CHOOSE STARSHIP CHASSIS</div>
+          <div class="card-grid-2" id="cf-ships"></div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="submit" class="btn-primary">LAUNCH STARSHIP // BEGIN CYCLE 0</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

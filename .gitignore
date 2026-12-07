@@ -1,0 +1,9 @@
+# Rulebook and character sheet PDFs
+*.pdf
+
+# Personal campaign saves and backups
+saves/
+
+# macOS and Node artifacts
+.DS_Store
+node_modules/

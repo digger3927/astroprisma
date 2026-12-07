@@ -1,0 +1,283 @@
+{
+  "origins": [
+    {
+      "id": "ecoterrorist",
+      "name": "Ecoterrorist",
+      "stats": { "vig": 3, "gra": 2, "min": 0, "tec": 1 },
+      "description": "History is written by the winners; sadly you were born on the losing side. Whether you were a child soldier or a worker from a factory planet, you have now chosen to take justice into your own hands, seeking to repair the damage done to this world.",
+      "weapons": [{ "name": "Pulse Rifle", "effect": "2d6+VIG Damage", "mods": [] }],
+      "armorBonus": 1,
+      "items": ["Bulletproof Vest (+1 Armor)", "Frag Grenade (x2)", "Health Pack (x2)"],
+      "scraps": 50,
+      "hacksAndDrones": [],
+      "cybertech": []
+    },
+    {
+      "id": "astromancer",
+      "name": "Astromancer",
+      "stats": { "vig": 0, "gra": 1, "min": 3, "tec": 2 },
+      "description": "You spent your whole life logged into the cybersphere. Your knowledge of code and neophysics allows you to break the barriers of reality and merge the virtual and material worlds together, bringing your powerful hacks to life.",
+      "weapons": [],
+      "armorBonus": 0,
+      "items": ["Stratogen Hormones (x2)", "Health Pack (x2)"],
+      "scraps": 50,
+      "hacksAndDrones": [
+        { "name": "HACK_Javelin", "cost": "1 Energy", "type": "Hack" },
+        { "name": "HACK_Trojan", "cost": "1 Energy", "type": "Hack" }
+      ],
+      "cybertech": []
+    },
+    {
+      "id": "glitchblade",
+      "name": "Glitchblade",
+      "stats": { "vig": 1, "gra": 3, "min": 2, "tec": 0 },
+      "description": "A rogue agent adept with both melee weapons and hacking, you use stealth, dexterity, and cunning to eliminate enemy threats—undetectable, swift, lethal.",
+      "weapons": [{ "name": "Carbon Dagger", "effect": "d6+GRA Damage", "mods": ["Heat Chamber"] }],
+      "armorBonus": 0,
+      "items": ["Heat Chamber (Weapon Mod)", "Health Pack (x2)"],
+      "scraps": 50,
+      "hacksAndDrones": [
+        { "name": "HACK_Shadow", "cost": "2 Energy", "type": "Hack" }
+      ],
+      "cybertech": []
+    },
+    {
+      "id": "desperado",
+      "name": "Desperado",
+      "stats": { "vig": 2, "gra": 3, "min": 0, "tec": 1 },
+      "description": "The authoritarian control of space enforced by the empires of the Old World has met an abrupt end, ushering a new era of anarchy. You have found a new life outside the restraining grip of galactic law.",
+      "weapons": [{ "name": "Laser Blaster", "effect": "d8+VIG Damage", "mods": ["Reflex Sight"] }],
+      "armorBonus": 0,
+      "items": ["Reflex Sight (Weapon Mod)", "Contraband Package (x2)", "Health Pack (x2)"],
+      "scraps": 50,
+      "hacksAndDrones": [],
+      "cybertech": []
+    },
+    {
+      "id": "wirehead",
+      "name": "Wirehead",
+      "stats": { "vig": 1, "gra": 0, "min": 2, "tec": 3 },
+      "description": "You grew up surrounded by circuits, building and repairing drones, mechs, and machinery. Your connection with robotics and virtual games has sharpened your senses as a drone pilot.",
+      "weapons": [{ "name": "Helix Wire", "effect": "d8+VIG Damage", "mods": [] }],
+      "armorBonus": 0,
+      "items": ["NetLink (x1)", "Health Pack (x2)"],
+      "scraps": 50,
+      "hacksAndDrones": [
+        { "name": "DRONE_Spider", "cost": "Main Action to deploy", "type": "Drone" }
+      ],
+      "cybertech": []
+    },
+    {
+      "id": "chromeskin",
+      "name": "Chromeskin",
+      "stats": { "vig": 2, "gra": 1, "min": 0, "tec": 3 },
+      "description": "The human body is a canvas. Old World technology has rendered organic anatomy obsolete. Your goal is to transcend humanity and reach the limits of cybertechnology.",
+      "weapons": [{ "name": "Plasma Shield", "effect": "d8+VIG Damage, +1 Armor", "mods": [] }],
+      "armorBonus": 2,
+      "items": ["Reinforced Jacket (+1 Armor)", "Health Pack (x2)"],
+      "scraps": 50,
+      "hacksAndDrones": [],
+      "cybertech": ["Chromefist"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "category": "Evasion",
+      "passive": "You can reroll once per attempt when escaping space combat.",
+      "activeSkills": [
+        { "name": "SPLIT S", "effect": "Spend 3 Fuel to dodge an incoming enemy ship attack. Can be triggered at any time." },
+        { "name": "BARREL ROLL", "effect": "Spend 2 Fuel to add +GRA extra damage to the next starship weapon attack." },
+        { "name": "COBRA MANEUVER", "effect": "Spend 3 Fuel to gain 2 extra Action Dice this turn." }
+      ],
+      "startingItems": ["Carbon Dagger [d6+GRA]", "Flash Rounds (x3)", "Stardust Soda (x1)"],
+      "npcStats": { "vig": 2, "gra": 3, "min": 1, "tec": 0 }
+    },
+    {
+      "id": "medic",
+      "name": "Medic",
+      "category": "Healing",
+      "passive": "All crew under 10 HP heal back to 10 HP at the end of each cycle.",
+      "activeSkills": [
+        { "name": "FIRST AID", "effect": "Spend 2 Energy to restore 2d10 + MIN HP to your character or an ally." },
+        { "name": "CELL TREATMENT", "effect": "Spend 2 Energy to give an ally +2 Armor until next cycle." },
+        { "name": "AREA STIM", "effect": "Cure all status conditions from all allies." }
+      ],
+      "startingItems": ["HACK_Ember", "Health Pack (x2)", "Supranoma Physic (x1)"],
+      "npcStats": { "vig": 0, "gra": 1, "min": 3, "tec": 2 }
+    },
+    {
+      "id": "mechanic",
+      "name": "Mechanic",
+      "category": "Utility",
+      "passive": "Repairing the ship with Scraps now restores d10 + TEC Hull.",
+      "activeSkills": [
+        { "name": "QUICK FIX", "effect": "If the ship reaches 0 Hull, spend 75 Scraps to avoid death and restore 5 Hull." },
+        { "name": "REDUCE/REUSE/RECYCLE", "effect": "Spend 2 Energy to gain 25 Scraps for each enemy ship defeated this cycle." },
+        { "name": "OIL CHANGE", "effect": "Spend 20 Scraps to reroll all Action Dice." }
+      ],
+      "startingItems": ["Gamma Gun [d8+TEC]", "EMP Grenade (x2)", "ShieldStim (x1)"],
+      "npcStats": { "vig": 1, "gra": 0, "min": 2, "tec": 3 }
+    },
+    {
+      "id": "navigator",
+      "name": "Navigator",
+      "category": "Travel",
+      "passive": "Using a Warp or HyperLight Drive to teleport now costs 3 Fuel.",
+      "activeSkills": [
+        { "name": "ASTROLABE", "effect": "Spend 4 Fuel to gain +X Action Dice this fight, where X is the number of enemy ships." },
+        { "name": "MENTAL COMPASS", "effect": "Gain +1 Hyperdrive every time you discover a Settlement." },
+        { "name": "STAR SEXTANT", "effect": "Spend 2 Fuel while in a Settlement to travel to any other Settlement in the map." }
+      ],
+      "startingItems": ["HACK_Counterspell", "AdrenaShot (x2)", "Electroxyn Capsule (x1)"],
+      "npcStats": { "vig": 1, "gra": 0, "min": 3, "tec": 2 }
+    },
+    {
+      "id": "gunner",
+      "name": "Gunner",
+      "category": "Firepower",
+      "passive": "Starship Weapons Modules deal +1 extra damage.",
+      "activeSkills": [
+        { "name": "LASER BURNS", "effect": "Laser module attacks made this turn apply Overheat for 1 turn to the enemy ship." },
+        { "name": "TURRET SYPHON", "effect": "Turrets restore 3 Energy to all allies every time they destroy a Shield this turn." },
+        { "name": "MISSILE MADNESS", "effect": "Missile weapons deal +VIG extra damage this turn." }
+      ],
+      "startingItems": ["Laser Blaster [d8+VIG]", "Taser Shell (x1)", "Zero-G Liquor (x1)"],
+      "npcStats": { "vig": 3, "gra": 2, "min": 1, "tec": 0 }
+    },
+    {
+      "id": "marine",
+      "name": "Marine",
+      "category": "Combat",
+      "passive": "PCs can choose 1 ally to join them when boarding enemy ships.",
+      "activeSkills": [
+        { "name": "HUMAN SHIELD", "effect": "Give an ally +2 Armor until the end of the fight as long as you have 10 or higher HP." },
+        { "name": "UNDER PRESSURE", "effect": "Gain +X VIG for this fight, where X is the number of enemies." },
+        { "name": "ESPRIT DE CORPS", "effect": "Increase an ally's VIG by your current VIG value for 2 turns." }
+      ],
+      "startingItems": ["Igni. Shotgun [d10+VIG]", "Combat Exoskeleton (+2 Armor)", "Frag Grenade (x1)"],
+      "npcStats": { "vig": 3, "gra": 2, "min": 0, "tec": 1 }
+    }
+  ],
+  "starships": [
+    {
+      "id": "vector-ace",
+      "name": "Vector Ace Fighter",
+      "hull": 20,
+      "control": { "name": "Vector Cockpit", "effect": "Start space combat with 1 Shield." },
+      "engines": { "name": "Oxygen Jets", "effect": "Roll 2 d6 Action Dice every turn. +1 extra Action Die on turn 1." },
+      "modules": [
+        { "name": "Spark Multilasers", "slotType": "Weapon", "effect": "3-5 -> Deal 3 damage, ignoring Shields." },
+        { "name": "Breach System", "slotType": "System", "effect": "1-2 -> All enemy ships have -1 Action during their next turn." }
+      ]
+    },
+    {
+      "id": "smuggler-speeder",
+      "name": "Smuggler Speeder",
+      "hull": 20,
+      "control": { "name": "Aurora Cockpit", "effect": "If your ship is in critical condition (<=10 Hull), enemy attacks deal -2 damage." },
+      "engines": { "name": "Hover Propulsors", "effect": "Roll 2 d6 Action Dice every turn. You can reroll one Action Die per turn." },
+      "modules": [
+        { "name": "Berserk Turrets", "slotType": "Weapon", "effect": "X -> Deal X damage to all enemy ships. (Once per turn)" },
+        { "name": "O.G.R.E. Missiles", "slotType": "Weapon", "effect": "5-6 -> Deal 6 damage." }
+      ]
+    },
+    {
+      "id": "duskwing",
+      "name": "Duskwing",
+      "hull": 20,
+      "control": { "name": "Stardagger Deck", "effect": "Your attacks deal +2 extra damage to ships in critical condition." },
+      "engines": { "name": "Hover Propulsors", "effect": "Roll 2 d6 Action Dice every turn. You can reroll one Action Die per turn." },
+      "modules": [
+        { "name": "O.G.R.E. Missiles", "slotType": "Weapon", "effect": "5-6 -> Deal 6 damage." },
+        { "name": "Spark Multilasers", "slotType": "Weapon", "effect": "3-5 -> Deal 3 damage, ignoring Shields." }
+      ]
+    },
+    {
+      "id": "scarab-interceptor",
+      "name": "Scarab Interceptor",
+      "hull": 20,
+      "control": { "name": "Aurora Cockpit", "effect": "If your ship is in critical condition (<=10 Hull), enemy attacks deal -2 damage." },
+      "engines": { "name": "Quad-Reactor", "effect": "Roll 3 d6 Action Dice every turn." },
+      "modules": [
+        { "name": "O.G.R.E. Missiles", "slotType": "Weapon", "effect": "5-6 -> Deal 6 damage." },
+        { "name": "Shield Generator", "slotType": "System", "effect": "4-6 -> Gain 1 Shield." }
+      ]
+    }
+  ],
+  "factions": [
+    { "id": "warg", "name": "W.A.R.G.", "tagline": "Militia Warrior Rebels" },
+    { "id": "isf", "name": "Intersolar Federation", "tagline": "Mercantile Order & Trade" },
+    { "id": "medusa", "name": "Medusa Sector", "tagline": "Cybersphere Savants" },
+    { "id": "corsair", "name": "Corsair Syndicate", "tagline": "Smugglers & Outlaws" },
+    { "id": "synth", "name": "Synth Arch", "tagline": "Technospiritual Ascendancy" }
+  ],
+  "statusConditions": [
+    { "id": "stun", "name": "Stun", "effect": "Roll d6 at start of turn; on 1, turn is skipped." },
+    { "id": "breach", "name": "Breach", "effect": "Temporarily lose all Armor (set to 0)." },
+    { "id": "shock", "name": "Shock", "effect": "Cybertech stat bonuses and abilities are disabled." },
+    { "id": "silence", "name": "Silence", "effect": "Enemy HACKS always succeed; cannot control or use Drones." },
+    { "id": "immunity", "name": "Immunity", "effect": "Take no damage from any source of direct damage." },
+    { "id": "overheat", "name": "Overheat", "effect": "Take d6 damage at start of turn, ignoring Armor or Shields." }
+  ],
+  "oracle": {
+    "yesNo": {
+      "1": "No, And... (Negative + complication)",
+      "2": "No (Negative answer)",
+      "3": "No, But... (Negative + upside)",
+      "4": "Yes, But... (Positive + complication)",
+      "5": "Yes (Positive answer)",
+      "6": "Yes, And... (Positive + bonus)"
+    },
+    "openEnded": {
+      "1": { "1": "Void", "2": "Treason", "3": "Chaos", "4": "Pain", "5": "Corruption", "6": "Oppression" },
+      "2": { "1": "Suspicion", "2": "Regression", "3": "Collision", "4": "Desire", "5": "Vengeance", "6": "Occult" },
+      "3": { "1": "Survival", "2": "Sacrifice", "3": "Conflict", "4": "Control", "5": "Electricity", "6": "Subversion" },
+      "4": { "1": "Nurturing", "2": "Light", "3": "Noise", "4": "Healing", "5": "Velocity", "6": "Freedom" },
+      "5": { "1": "Compromise", "2": "Prophecy", "3": "Evolution", "4": "Guidance", "5": "Growth", "6": "Nature" },
+      "6": { "1": "Balance", "2": "Wealth", "3": "Change", "4": "Order", "5": "Truth", "6": "Time" }
+    }
+  },
+  "hexMap": [
+    { "id": 0, "label": "STAR", "ring": "star", "q": 0, "r": 0 },
+    { "id": 6, "label": "6", "ring": "inner", "q": 0, "r": -1 },
+    { "id": 1, "label": "1", "ring": "inner", "q": 1, "r": -1 },
+    { "id": 2, "label": "2", "ring": "inner", "q": 1, "r": 0 },
+    { "id": 3, "label": "3", "ring": "inner", "q": 0, "r": 1 },
+    { "id": 4, "label": "4", "ring": "inner", "q": -1, "r": 1 },
+    { "id": 5, "label": "5", "ring": "inner", "q": -1, "r": 0 },
+
+    { "id": 18, "label": "18", "ring": "middle", "q": 0, "r": -2 },
+    { "id": 7, "label": "7", "ring": "middle", "q": 1, "r": -2 },
+    { "id": 8, "label": "8", "ring": "middle", "q": 2, "r": -2 },
+    { "id": 9, "label": "9", "ring": "middle", "q": 2, "r": -1 },
+    { "id": 10, "label": "10", "ring": "middle", "q": 2, "r": 0 },
+    { "id": 11, "label": "11", "ring": "middle", "q": 1, "r": 1 },
+    { "id": 12, "label": "12", "ring": "middle", "q": 0, "r": 2 },
+    { "id": 13, "label": "13", "ring": "middle", "q": -1, "r": 2 },
+    { "id": 14, "label": "14", "ring": "middle", "q": -2, "r": 2 },
+    { "id": 15, "label": "15", "ring": "middle", "q": -2, "r": 1 },
+    { "id": 16, "label": "16", "ring": "middle", "q": -2, "r": 0 },
+    { "id": 17, "label": "17", "ring": "middle", "q": -1, "r": -1 },
+
+    { "id": 36, "label": "36", "ring": "outer", "q": 0, "r": -3 },
+    { "id": 19, "label": "19", "ring": "outer", "q": 1, "r": -3 },
+    { "id": 20, "label": "20", "ring": "outer", "q": 2, "r": -3 },
+    { "id": 21, "label": "21", "ring": "outer", "q": 3, "r": -3 },
+    { "id": 22, "label": "22", "ring": "outer", "q": 3, "r": -2 },
+    { "id": 23, "label": "23", "ring": "outer", "q": 3, "r": -1 },
+    { "id": 24, "label": "24", "ring": "outer", "q": 3, "r": 0 },
+    { "id": 25, "label": "25", "ring": "outer", "q": 2, "r": 1 },
+    { "id": 26, "label": "26", "ring": "outer", "q": 1, "r": 2 },
+    { "id": 27, "label": "27", "ring": "outer", "q": 0, "r": 3 },
+    { "id": 28, "label": "28", "ring": "outer", "q": -1, "r": 3 },
+    { "id": 29, "label": "29", "ring": "outer", "q": -2, "r": 3 },
+    { "id": 30, "label": "30", "ring": "outer", "q": -3, "r": 3 },
+    { "id": 31, "label": "31", "ring": "outer", "q": -3, "r": 2 },
+    { "id": 32, "label": "32", "ring": "outer", "q": -3, "r": 1 },
+    { "id": 33, "label": "33", "ring": "outer", "q": -3, "r": 0 },
+    { "id": 34, "label": "34", "ring": "outer", "q": -2, "r": -1 },
+    { "id": 35, "label": "35", "ring": "outer", "q": -1, "r": -2 }
+  ]
+}
