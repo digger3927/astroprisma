@@ -1,0 +1,14 @@
+{
+  "name": "astroprisma-terminal",
+  "version": "1.2.0",
+  "description": "Local interactive solo-RPG terminal and Ollama GM companion for ASTROPRISMA.",
+  "private": true,
+  "type": "module",
+  "main": "astroprisma-app/server.mjs",
+  "scripts": {
+    "start": "node astroprisma-app/server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
